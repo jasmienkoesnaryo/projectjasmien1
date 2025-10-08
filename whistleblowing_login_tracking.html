@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whistleblowing System PROPAM POLRI - Login</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f0fdf4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .login-container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 380px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 20px;
+    color: #14532d;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  h2 {
+    color: #166534;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  p {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .input-group {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    color: #14532d;
+    margin-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #291678;
+    box-shadow: 0 0 5px rgba(34,197,94,0.3);
+  }
+
+  .btn-login {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    width: 100%;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-login:hover {
+    background: #15803d;
+  }
+
+  .note {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 15px;
+  }
+
+  .error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: none;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  .logo img {
+    width: 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/id/b/bd/Logo_Polri.png" alt="Logo POLRI">
+  </div>
+  <h1>Whistleblowing System</h1>
+  <h2>PROPAM POLRI</h2>
+  <p>Masukkan <strong>Tracking ID</strong> dan <strong>PIN</strong> rahasia Anda<br>untuk melihat status dan percakapan.</p>
+
+  <div class="error" id="error-msg">Tracking ID atau PIN salah!</div>
+
+  <div class="input-group">
+    <label for="tracking-id">Tracking ID</label>
+    <input type="text" id="tracking-id" placeholder="Contoh: WB-2025-00451">
+  </div>
+
+  <div class="input-group">
+    <label for="pin">PIN Rahasia</label>
+    <input type="password" id="pin" placeholder="Masukkan PIN Anda">
+  </div>
+
+  <button class="btn-login" onclick="login()">Masuk ke Chatbox</button>
+
+  <div class="note">
+    Pastikan Anda menyimpan kode ini dengan aman.<br>
+    Tidak ada fitur lupa PIN demi anonimitas.
+  </div>
+</div>
+
+<script>
+  // simulasi data login
+  const validData = [
+    { tracking: 'WB-2025-00451', pin: '3842' },
+    { tracking: 'WB-2025-00452', pin: '9921' },
+    { tracking: 'WB-2025-00453', pin: '1830' }
+  ];
+
+  function login() {
+    const tracking = document.getElementById('tracking-id').value.trim();
+    const pin = document.getElementById('pin').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+
+    const found = validData.find(r => r.tracking === tracking && r.pin === pin);
+
+    if (found) {
+      errorMsg.style.display = 'none';
+      alert('✅ Login berhasil! Mengarahkan ke Chatbox...');
+      // arahkan ke halaman chatbox (contoh)
+      window.location.href = 'chatbox.html?tracking=' + tracking;
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>

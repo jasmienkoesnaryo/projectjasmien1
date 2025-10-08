@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Propam POLRI</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0b2f5b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h2 {
+      color: #0b2f5b;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .form-toggle {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .form-toggle button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #e5e7eb;
+      color: #111827;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .form-toggle button.active,
+    .form-toggle button:hover {
+      background-color: #0b2f5b;
+      color: white;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      background-color: #f9fafb;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #0b2f5b;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button.submit-btn:hover {
+      background-color: #143d7d;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>Layanan Aduan Propam POLRI</header>
+
+  <div class="container">
+    <div class="header">
+      <h2>Portal Laporan Masyarakat</h2>
+      <p>Pilih metode pelaporan Anda</p>
+    </div>
+
+    <div class="form-toggle">
+      <button id="btnIdentitas" class="active">Dengan Identitas</button>
+      <button id="btnAnonim">Anonim</button>
+    </div>
+
+    <!-- FORM DENGAN IDENTITAS -->
+    <form id="formIdentitas">
+      <label for="nik">NIK</label>
+      <input type="text" id="nik" placeholder="Masukkan Nomor Induk Kependudukan" required />
+
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required />
+
+      <label for="telepon">Nomor Telepon</label>
+      <input type="tel" id="telepon" placeholder="Masukkan nomor yang bisa dihubungi" required />
+
+      <label for="domisili">Domisili</label>
+      <input type="text" id="domisili" placeholder="Masukkan domisili asal Anda" required />
+
+      <label for="kronologi">Kronologi Kejadian</label>
+      <textarea id="kronologi" placeholder="Tuliskan kronologi kejadian secara singkat..." required></textarea>
+
+      <label for="bukti">Upload Bukti (Opsional)</label>
+      <input type="file" id="bukti" />
+
+      <button type="submit" class="submit-btn">Kirim Laporan</button>
+    </form>
+
+    <!-- FORM ANONIM -->
+    <form id="formAnonim" class="hidden">
+      <label for="kronologiAnonim">Kronologi Kejadian</label>
+      <textarea id="kronologiAnonim" placeholder="Tuliskan kejadian secara lengkap..."></textarea>
+
+      <label for="buktiAnonim">Upload Bukti (Opsional)</label>
+      <input type="file" id="buktiAnonim" />
+
+      <button type="submit" class="submit-btn">Kirim Laporan</button>
+    </form>
+  </div>
+
+  <script>
+    const btnIdentitas = document.getElementById("btnIdentitas");
+    const btnAnonim = document.getElementById("btnAnonim");
+    const formIdentitas = document.getElementById("formIdentitas");
+    const formAnonim = document.getElementById("formAnonim");
+
+    btnIdentitas.addEventListener("click", () => {
+      formIdentitas.classList.remove("hidden");
+      formAnonim.classList.add("hidden");
+      btnIdentitas.classList.add("active");
+      btnAnonim.classList.remove("active");
+    });
+
+    btnAnonim.addEventListener("click", () => {
+      formAnonim.classList.remove("hidden");
+      formIdentitas.classList.add("hidden");
+      btnAnonim.classList.add("active");
+      btnIdentitas.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

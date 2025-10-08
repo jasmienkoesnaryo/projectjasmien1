@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Aduan Propam POLRI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0b1a3c, #1b3a6d);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .intro {
+      max-width: 850px;
+      text-align: center;
+      margin-top: 25px;
+      padding: 0 20px;
+      color: #e3e8f5;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      width: 90%;
+      max-width: 1000px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      width: 300px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background-color: #1b4ea1;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2a66cc;
+    }
+
+    footer {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+      padding: 25px 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    footer h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #dbe3f3;
+      margin-bottom: 15px;
+    }
+
+    footer input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 250px;
+      margin-right: 10px;
+      font-size: 0.95rem;
+    }
+
+    footer button {
+      padding: 10px 18px;
+      background-color: #1b4ea1;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer button:hover {
+      background-color: #2a66cc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Layanan Aduan Propam POLRI
+  </header>
+
+  <div class="intro">
+    <p>
+      Selamat datang di <strong>Layanan Aduan Propam POLRI</strong> — portal resmi bagi masyarakat untuk menyampaikan laporan atau pengaduan terhadap perilaku anggota Polri. 
+      Melalui layanan ini, Anda dapat melapor dengan mudah, cepat, dan transparan baik melalui formulir maupun chat. 
+      Setiap laporan akan diproses sesuai ketentuan yang berlaku untuk memastikan integritas dan profesionalitas institusi Polri.
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Pelaporan Melalui Form</h2>
+      <p>Laporkan kejadian melalui formulir resmi yang telah disediakan oleh sistem Propam POLRI.</p>
+      <button onclick="window.location.href='lapor-form.html'">Lapor dengan Form</button>
+    </div>
+
+    <div class="card">
+      <h2>Pelaporan Melalui Chat</h2>
+      <p>Kirimkan laporan Anda secara langsung melalui chat dengan petugas Propam.</p>
+      <button>Mulai Chat</button>
+    </div>
+  </div>
+
+  <footer>
+    <h3>Cek Tiket Laporan</h3>
+    <p>Masukkan nomor tiket Anda untuk memeriksa status pengaduan.</p>
+    <input type="text" placeholder="Masukkan nomor tiket..." />
+    <button>Cek</button>
+  </footer>
+</body>
+</html>

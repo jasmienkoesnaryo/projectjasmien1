@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whistleblowing - Dengan Penanganan</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: auto;
+  }
+
+  h2 {
+    text-align: center;
+    color: #14532d;
+    margin-bottom: 20px;
+  }
+
+  .case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .case-item {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .case-info {
+    flex: 1;
+  }
+
+  .case-title {
+    font-weight: bold;
+    color: #166534;
+    margin-bottom: 4px;
+  }
+
+  .case-summary {
+    font-size: 14px;
+    color: #555;
+  }
+
+  .btn-open {
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-open:hover {
+    background: #16a34a;
+  }
+
+  /* Message Box */
+  .message-box {
+    display: none;
+    background: white;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .msg {
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .msg.operator {
+    background: #dcfce7;
+    text-align: right;
+  }
+
+  .msg-input {
+    display: flex;
+    margin-top: 10px;
+  }
+
+  .msg-input input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+
+  .msg-input button {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+
+  .msg-input button:hover {
+    background: #15803d;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📂 Laporan Dengan Penanganan</h2>
+
+  <div class="case-list">
+    <div class="case-item">
+      <div class="case-info">
+        <div class="case-title">#B00045 - Penyalahgunaan Kendaraan Dinas</div>
+        <div class="case-summary">Status: Dalam Penanganan oleh Polda Jawa Timur</div>
+      </div>
+      <button class="btn-open" onclick="openMsgBox(1)">Buka Pesan</button>
+    </div>
+
+    <div class="case-item">
+      <div class="case-info">
+        <div class="case-title">#B00046 - Gratifikasi dan Pungutan Tidak Resmi</div>
+        <div class="case-summary">Status: Ditangani Bidpropam Polda Sumatera Utara</div>
+      </div>
+      <button class="btn-open" onclick="openMsgBox(2)">Buka Pesan</button>
+    </div>
+
+    <div class="case-item">
+      <div class="case-info">
+        <div class="case-title">#B00047 - Intimidasi Internal Terhadap Rekan Kerja</div>
+        <div class="case-summary">Status: Tahap Klarifikasi Awal oleh Bidpropam Polda Riau</div>
+      </div>
+      <button class="btn-open" onclick="openMsgBox(3)">Buka Pesan</button>
+    </div>
+  </div>
+
+  <!-- Message Boxes -->
+  <div class="message-box" id="msgBox1">
+    <div class="msg">[Anonim] Saya melaporkan penggunaan mobil dinas untuk kepentingan pribadi.</div>
+    <div class="msg operator">[Operator] Kami telah menerima laporan ini dan sedang menelusuri data kendaraan terkait.</div>
+    <div class="msg-input">
+      <input type="text" placeholder="Ketik pesan terenkripsi...">
+      <button>Kirim</button>
+    </div>
+  </div>
+
+  <div class="message-box" id="msgBox2">
+    <div class="msg">[Anonim] Ada indikasi pungutan liar di proses administrasi tertentu.</div>
+    <div class="msg operator">[Operator] Terima kasih, laporan Anda sedang kami teruskan ke bagian investigasi.</div>
+    <div class="msg-input">
+      <input type="text" placeholder="Ketik pesan terenkripsi...">
+      <button>Kirim</button>
+    </div>
+  </div>
+
+  <div class="message-box" id="msgBox3">
+    <div class="msg">[Anonim] Rekan saya ditekan untuk mencabut laporan sebelumnya.</div>
+    <div class="msg operator">[Operator] Kami akan melakukan verifikasi internal terkait kejadian ini.</div>
+    <div class="msg-input">
+      <input type="text" placeholder="Ketik pesan terenkripsi...">
+      <button>Kirim</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openMsgBox(id) {
+  // Sembunyikan semua kotak pesan
+  document.querySelectorAll('.message-box').forEach(box => box.style.display = 'none');
+  // Tampilkan yang dipilih
+  document.getElementById('msgBox' + id).style.display = 'block';
+}
+</script>
+
+</body>
+</html>

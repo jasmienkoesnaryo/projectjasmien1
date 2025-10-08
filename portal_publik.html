@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Laporan Anonim - Propam Polri</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      margin: 80px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h2 {
+      color: #0b2f5b;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      background-color: #f9fafb;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .submit-btn {
+      background-color: #0b2f5b;
+      color: white;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background-color: #143d7d;
+    }
+
+    .option-box {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .option-box p {
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .option-btn button {
+      width: 48%;
+      background-color: #e5e7eb;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      transition: all 0.2s;
+    }
+
+    .option-btn button:hover {
+      background-color: #0b2f5b;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h2>Portal Laporan Anonim</h2>
+      <p>Propam Polri</p>
+    </div>
+
+    <form>
+
+      <label for="kronologi">Kronologi Kejadian</label>
+      <textarea id="kronologi" placeholder="Tuliskan kejadian kronologi, masukan secara lengkap dari deskripsi kejadian, tempat detail kejadian, waktu kejadian, dan lain-lain"></textarea>
+
+      <label for="bukti">Upload Bukti (Opsional)</label>
+      <input type="file" id="bukti" />
+
+      <button type="submit" class="submit-btn">Kirim Laporan</button>
+    </form>
+  </div>
+
+</body>
+</html>

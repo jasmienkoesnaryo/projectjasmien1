@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Konfirmasi Lanjut Penanganan</title>
+<style>
+  :root{
+    --back: rgba(15,23,42,0.55);
+    --card:#fff;
+    --accent:#0b66ff;
+    --ok:#16a34a;
+    --muted:#6b7280;
+    --radius:12px;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;}
+  .overlay{
+    position:fixed;inset:0;
+    background:var(--back);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:fade .18s ease;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    width:clamp(320px,44vw,520px);
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 12px 40px rgba(2,6,23,0.3);
+    padding:20px;
+    color:#0f172a;
+    transform:translateY(6px);
+    animation:pop .14s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .modal h3{margin:0 0 8px 0;font-size:18px;color:#09203a}
+  .modal p{margin:0 0 18px 0;color:var(--muted);line-height:1.45}
+  .btns{
+    display:flex;
+    gap:12px;
+    justify-content:space-between;
+  }
+  .btn{
+    flex:1;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid rgba(2,6,23,0.06);
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .08s ease,opacity .12s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-yes{
+    background:linear-gradient(90deg,var(--ok), #10b981);
+    color:#fff;
+    border:none;
+    box-shadow:0 6px 18px rgba(16,163,82,0.12);
+  }
+  .btn-no{
+    background:transparent;
+    color:#0f172a;
+  }
+  .hint{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+  /* small screens: buttons stacked */
+  @media (max-width:420px){
+    .btns{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<!-- Modal -->
+<div class="overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-desc">
+  <div class="modal" tabindex="0">
+    <h3 id="m-title">Konfirmasi Lanjut Penanganan</h3>
+    <p id="m-desc">
+      Dengan menekan tombol <strong>lanjut penanganan</strong>, Anda setuju bahwa laporan Anda akan dilanjutkan ke proses penanganan secara <strong>anonim</strong>.
+      Apabila tidak setuju, pilihan "tidak" akan membatalkan proses lanjutan.
+    </p>
+
+    <div class="btns" role="group" aria-label="Pilihan Lanjut Penanganan">
+      <button class="btn btn-yes" id="btnYes">Ya, lanjutkan</button>
+      <button class="btn btn-no" id="btnNo">Tidak</button>
+    </div>
+
+    <div class="hint">Catatan: Pilihan ini dapat memengaruhi apakah petugas dapat menghubungi Anda melalui kotak pesan anonim.</div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('confirmModal');
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+
+  // Fokus aksesibilitas
+  document.querySelector('.modal').focus();
+
+  // Event handlers (sesuaikan dengan integrasi backend)
+  btnYes.addEventListener('click', () => {
+    // contoh: panggil API untuk set flag "bersedia_lanjut" lalu tampilkan ID/PIN atau arahkan
+    console.log('User memilih: YA (lanjut penanganan)');
+    // close modal
+    modal.style.display = 'none';
+    // contoh aksi: tampilkan alert (ganti dengan tindakan sesungguhnya)
+    alert('Diproses: Laporan akan dilanjutkan secara anonim. Anda akan diberikan Tracking ID & PIN.');
+    // redirect atau munculkan tampilan selanjutnya...
+  });
+
+  btnNo.addEventListener('click', () => {
+    console.log('User memilih: TIDAK (batal lanjut)');
+    modal.style.display = 'none';
+    alert('Pilihan tersimpan: Laporan tidak dilanjutkan ke proses penanganan.');
+    // tindakan lain: submit laporan sebagai "tanpa penanganan"
+  });
+
+  // tutup modal paksa saat klik background
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      // optional: prevent closing by background click
+      // modal.style.display = 'none';
+    }
+  });
+
+  // keyboard: esc untuk close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

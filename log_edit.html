@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log Edit Verifikasi Status - Whistleblowing System PROPAM POLRI</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f3f5f8;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .container {
+    background: white;
+    width: 90%;
+    max-width: 800px;
+    padding: 30px 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    font-size: 20px;
+    text-align: center;
+    color: #002855;
+    margin-bottom: 25px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #003366;
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f8f9fb;
+  }
+
+  tr:hover {
+    background-color: #e9f0fa;
+  }
+
+  .badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-verify {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .badge-update {
+    background-color: #ffc107;
+    color: #333;
+  }
+
+  .badge-finish {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 18px;
+    background: #003366;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .back-btn:hover {
+    background-color: #004a99;
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📜 Log Edit Verifikasi Status<br>Whistleblowing System PROPAM POLRI</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal & Waktu</th>
+          <th>Petugas</th>
+          <th>Aksi</th>
+          <th>Perubahan</th>
+          <th>Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-10-07 14:35</td>
+          <td>IPTU Andika</td>
+          <td><span class="badge badge-verify">Verifikasi Awal</span></td>
+          <td>Status dari <b>"Baru Masuk"</b> → <b>"Dalam Verifikasi"</b></td>
+          <td>Validasi data laporan awal</td>
+        </tr>
+
+        <tr>
+          <td>2025-10-07 15:42</td>
+          <td>IPDA Rani</td>
+          <td><span class="badge badge-update">Update Data</span></td>
+          <td>Perubahan lokasi kejadian dari <b>Bandung</b> → <b>Cimahi</b></td>
+          <td>Revisi berdasarkan klarifikasi pelapor</td>
+        </tr>
+
+        <tr>
+          <td>2025-10-08 09:20</td>
+          <td>AKP Yusuf</td>
+          <td><span class="badge badge-finish">Selesai</span></td>
+          <td>Status dari <b>"Ditindaklanjuti"</b> → <b>"Selesai"</b></td>
+          <td>Kasus dinyatakan selesai dan ditutup</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a href="edit-laporan.html" class="back-btn">⬅️ Kembali ke Edit Laporan</a>
+  </div>
+
+</body>
+</html>
