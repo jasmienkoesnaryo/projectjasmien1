@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Laporan - Propam Polri</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #1f2937;
+    }
+
+    header {
+      background-color: #0b2f5b;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .ticket-info {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .ticket-info h2 {
+      color: #0b2f5b;
+      margin-bottom: 5px;
+    }
+
+    .ticket-info p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .status-box {
+      background-color: #e6f4ea;
+      border-left: 4px solid #22c55e;
+      padding: 10px 15px;
+      border-radius: 8px;
+      color: #14532d;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    /* TIMELINE TANPA BULLET */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+      padding-left: 20px;
+      border-left: 3px solid #0b2f5b;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 15px;
+    }
+
+    .timeline-content {
+      background-color: #f9fafb;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .timeline-content h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #0b2f5b;
+      font-weight: 600;
+    }
+
+    .timeline-content p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .date {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      background-color: #0b2f5b;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #143d7d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cek Status Laporan Anda</h1>
+  </header>
+
+  <div class="container">
+    <div class="ticket-info">
+      <h2>Nomor Tiket: PROPAM-45237</h2>
+      <p>Pelapor: <b>Jasmien</b> | Dikirim pada: 12 Oktober 2025</p>
+    </div>
+
+    <div class="status-box">
+      Status Saat Ini: <b>Sedang Dalam Tahap Penyidikan</b>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Laporan Diterima</h4>
+          <p>Laporan Anda telah diterima oleh sistem dan diverifikasi oleh petugas Propam.</p>
+          <div class="date">12 Oktober 2025, 10:15 WIB</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Verifikasi Awal</h4>
+          <p>Petugas memeriksa kelengkapan data dan bukti pendukung laporan Anda.</p>
+          <div class="date">12 Oktober 2025, 14:40 WIB</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Penugasan ke Unit Terkait</h4>
+          <p>Laporan diteruskan ke unit penyelidikan di wilayah yang berwenang.</p>
+          <div class="date">13 Oktober 2025, 09:00 WIB</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Tahap Penyidikan</h4>
+          <p>Tim penyidik sedang melakukan pemeriksaan terhadap pihak terkait dan mengumpulkan bukti tambahan.</p>
+          <div class="date">13 Oktober 2025, 15:30 WIB</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>Hasil dan Tindak Lanjut</h4>
+          <p>Menunggu hasil pemeriksaan akhir dan tindak lanjut dari tim penyidik.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="index.html" class="btn">Kembali ke Beranda</a>
+    </div>
+  </div>
+
+</body>
+</html>
