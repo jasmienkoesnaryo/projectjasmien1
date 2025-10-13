@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Status Tiket - Propam</title>
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --card:#fff;
+    --muted:#6b7280;
+    --accent:#0b66ff;
+    --ok:#16a34a;
+    --radius:12px;
+    --shadow: 0 6px 20px rgba(2,6,23,0.06);
+  }
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .card{
+    width:100%;
+    max-width:520px;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px;
+    border:1px solid rgba(2,6,23,0.04);
+  }
+
+  .title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .title h2{margin:0;font-size:18px;color:#0f172a}
+  .subtitle{margin:6px 0 18px 0;color:var(--muted);font-size:13px}
+
+  .status-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:6px;
+  }
+
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:13px;
+    color:white;
+    background:linear-gradient(90deg,var(--ok),#10b981);
+    box-shadow:0 6px 18px rgba(16,163,82,0.12);
+  }
+
+  .info{
+    flex:1;
+    margin-right:12px;
+  }
+
+  .info .line{
+    font-size:14px;
+    color:#0f172a;
+    margin-bottom:6px;
+  }
+  .info .muted{font-size:13px;color:var(--muted)}
+
+  .tracking{
+    background:#f8fafc;
+    border:1px dashed #e6eef8;
+    padding:10px 12px;
+    border-radius:10px;
+    font-weight:700;
+    color:#0b66ff;
+    font-size:13px;
+  }
+
+  .note{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--muted);
+    background:linear-gradient(180deg, rgba(11,102,255,0.02), transparent);
+    padding:10px;
+    border-radius:8px;
+  }
+
+  .btn{
+    margin-top:16px;
+    display:inline-block;
+    background:var(--accent);
+    color:white;
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* small */
+  @media (max-width:480px){
+    .status-row{flex-direction:column;align-items:flex-start}
+    .info{margin-right:0}
+    .tracking{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card" role="region" aria-label="Hasil Cek Status Tiket">
+    <div class="title">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="12" r="10" fill="#0b66ff" /><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h2>Status Tiket Pengaduan</h2>
+        <div class="subtitle">Cek status terakhir laporan Anda</div>
+      </div>
+    </div>
+
+    <div style="height:8px"></div>
+
+    <!-- contoh hasil -->
+    <div class="status-row" id="statusRow">
+      <div class="info">
+        <div class="line" id="statusText">Laporan sudah masuk ke petugas</div>
+        <div class="muted">Status saat ini: <strong>SEDANG DITANGANI</strong></div>
+        <div style="height:8px"></div>
+        <div class="muted">Petugas penanggung jawab: <strong>Satwil Polda Jawa Barat</strong></div>
+        <div class="muted">Terakhir diperbarui: <strong id="updatedAt">2025-10-07 15:42</strong></div>
+      </div>
+
+      <div class="tracking" id="trackingId">WB-2025-00451</div>
+    </div>
+
+    <div class="note">
+      Laporan Anda telah diterima dan sedang diproses oleh petugas. Jika membutuhkan informasi lebih lanjut, hubungi nomor layanan Propam di wilayah Anda.
+    </div>
+
+    <button class="btn" onclick="refreshStatus()">Refresh Status</button>
+  </div>
+</div>
+
+<script>
+  // contoh sederhana untuk memperbarui tampilan (simulasi)
+  function refreshStatus(){
+    // simulasi update waktu
+    const now = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    const ts = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    document.getElementById('updatedAt').textContent = ts;
+
+    // jika ingin ubah teks status, contoh:
+    // document.getElementById('statusText').textContent = 'Pelaporan sedang ditangani oleh petugas lapangan';
+    alert('Status diperbarui (simulasi). Waktu diperbarui: ' + ts);
+  }
+</script>
+
+</body>
+</html>
